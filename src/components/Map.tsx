@@ -24,11 +24,13 @@ export default function Map({ coords, onMapClick }: Props) {
   );
 }
 
-function MapClick({
-  onMapClick,
-}: {
+// MapClick component to handle map click events and update coordinates
+
+type MapClickProps = {
   onMapClick: (lat: number, lon: number) => void;
-}) {
+};
+
+function MapClick({ onMapClick }: MapClickProps) {
   const map = useMap();
 
   map.on("click", (e) => {
